@@ -1230,6 +1230,126 @@
       }
     }
 
+
+    /* Desktop-only language selector: placed after Download App. Mobile header is untouched. */
+    .desktop-language-picker { display: none; }
+    @media (min-width: 861px) {
+      .header-inner {
+        grid-template-columns: minmax(175px, 1fr) auto auto auto !important;
+        gap: clamp(12px, 1.35vw, 22px) !important;
+      }
+      .header-inner > .header-cta {
+        grid-column: 3 !important;
+        justify-self: end !important;
+      }
+      .desktop-language-picker {
+        display: block !important;
+        grid-column: 4 !important;
+        justify-self: end !important;
+        position: relative !important;
+        z-index: 700 !important;
+        width: 148px !important;
+        flex: 0 0 148px !important;
+      }
+      .desktop-language-picker .language-trigger {
+        width: 148px !important;
+        min-width: 148px !important;
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 9px !important;
+        padding: 9px 13px !important;
+        border: 1px solid #e8b4c8 !important;
+        border-radius: 13px !important;
+        background: linear-gradient(135deg,#fff7fa 0%,#fff 100%) !important;
+        color: #c20f50 !important;
+        box-shadow: 0 4px 14px rgba(146,8,58,.08) !important;
+        font: 800 12px 'DM Sans',sans-serif !important;
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+      }
+      .desktop-language-picker .language-trigger:hover,
+      .desktop-language-picker .language-trigger[aria-expanded="true"] {
+        border-color: #c20f50 !important;
+        background: #fff0f5 !important;
+        box-shadow: 0 7px 18px rgba(146,8,58,.13) !important;
+        transform: translateY(-1px) !important;
+      }
+      .desktop-language-picker .translation-icon {
+        display: block !important;
+        width: 23px !important;
+        height: 23px !important;
+        flex: 0 0 23px !important;
+        color: #c20f50 !important;
+      }
+      .desktop-language-picker #desktopLanguageCurrent {
+        flex: 1 1 auto !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+      }
+      .desktop-language-picker .language-chevron {
+        display: block !important;
+        width: 14px !important;
+        height: 14px !important;
+        flex: 0 0 14px !important;
+      }
+      .desktop-language-picker .language-menu {
+        top: calc(100% + 9px) !important;
+        right: 0 !important;
+        width: 148px !important;
+        min-width: 148px !important;
+        padding: 6px !important;
+        border: 1px solid #efd2de !important;
+        border-radius: 13px !important;
+        background: #fff !important;
+        box-shadow: 0 16px 34px rgba(49,5,23,.16) !important;
+      }
+    }
+    @media (max-width: 860px) {
+      .desktop-language-picker { display: none !important; }
+    }
+
+
+
+    /* Desktop-site mode on narrow phone screens: force every full-width page
+       band to use the actual viewport width, not a narrower containing block.
+       The rule is desktop-breakpoint only; normal mobile layout is untouched. */
+    @media (min-width: 861px) {
+      html {
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        overflow-x: hidden !important;
+      }
+      body {
+        display: block !important;
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+      }
+      body > .topline,
+      body > .header,
+      body > .ticker,
+      body > .marquee,
+      body > main,
+      body > footer {
+        display: block;
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+      }
+    }
 </style>
 </head>
 <body class="is-loading">
@@ -1274,6 +1394,17 @@
         </div>
       </div>
       <a class="header-cta" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" aria-label="Download PinkFish on Google Play"><span data-i18n="headerCta">Download App</span> <span aria-hidden="true">⤓</span></a>
+      <div class="language-picker desktop-language-picker" id="desktopLanguagePicker">
+        <button class="language-trigger" id="desktopLanguageTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose website language">
+          <svg class="translation-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 7.5h14M11 4v3.5m6.5 0c-.8 5-4.5 9.2-10 11.5M7 11c1.4 3.1 4.1 5.8 7.5 7.5M18.5 26l5.1-14 5.1 14M20.2 21h6.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 5.5h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          <span id="desktopLanguageCurrent">English</span>
+          <svg class="language-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="language-menu" id="desktopLanguageMenu" role="listbox" aria-label="Website language" hidden>
+          <button class="language-option is-selected" type="button" role="option" aria-selected="true" data-language="en"><span>English</span><span class="language-check">✓</span></button>
+          <button class="language-option" type="button" role="option" aria-selected="false" data-language="ta"><span lang="ta">தமிழ்</span><span class="language-check">✓</span></button>
+        </div>
+      </div>
           </div>
   </header>
 
@@ -1521,21 +1652,36 @@
 
     // Manual English / Tamil switch. English is the default language.
     const translations = {"en": {"topline": "Fresh meat & seafood · A PinkFish promise of quality", "navHome": "Home", "navStory": "Our Story", "navAbout": "About", "navRange": "Our Range", "navPromise": "Our Promise", "navContact": "Contact", "headerCta": "Download App ", "tickerFresh": "Fresh Meat & Seafood", "tickerTable": "Freshness for every table", "tickerQuality": "Quality you can trust", "heroEyebrow": "A fresher way to enjoy every meal", "heroTitle": "Freshness<br>you can <em>feel.</em>", "heroDesc": "From the sea to your kitchen, PinkFish celebrates fresh meat and seafood with a focus on quality, care and everyday convenience.", "heroButton": "Explore PinkFish", "heroTextLink": "Get to know us →", "heroCaption": "Goodness worth sharing", "introTagTitle": "Made for<br>everyday meals.", "introTagDesc": "Bringing fresh choices and convenience closer to you.", "storyEyebrow": "The PinkFish story", "storyTitle": "More than fresh.<br><em>It's our promise.</em>", "storyDesc": "PinkFish brings fish, chicken, prawns and more together under one brand. Our focus is to make discovering fresh food simple, convenient and reassuring for every customer.", "value1Title": "Quality mindset", "value1Desc": "Care and attention at the heart of our brand.", "value2Title": "Customer first", "value2Desc": "Designed around everyday customer needs.", "value3Title": "Fresh choices", "value3Desc": "A range of meat and seafood favourites.", "value4Title": "Easy experience", "value4Desc": "A convenient way to connect with PinkFish.", "rangeEyebrow": "A world of fresh choices", "rangeTitle": "From ocean favourites<br>to <em>family favourites.</em>", "rangeDesc": "Discover the variety that makes PinkFish a destination for fresh meat and seafood. Explore our range through the PinkFish customer app.", "fishLabel": "From the ocean", "fishTitle": "Fresh Fish", "fishDesc": "Seafood favourites for meals made memorable.", "chickenLabel": "Everyday favourite", "chickenTitle": "Chicken", "prawnsLabel": "A seafood delight", "prawnsTitle": "Prawns", "meatLabel": "For special moments", "meatTitle": "Meat & More", "seafoodLabel": "Made to be shared", "seafoodTitle": "Seafood", "promiseEyebrow": "The PinkFish difference", "promiseTitle": "Good food brings<br>people <em>together.</em>", "promiseDesc": "Every meal has a story. PinkFish is here to make choosing fresh meat and seafood a more comfortable and convenient part of yours.", "promiseButton": "Connect with PinkFish", "promiseBadge": "Fresh choices · Better moments", "appEyebrow": "The PinkFish experience", "appTitle": "Discover more with<br><em>PinkFish.</em>", "appDesc": "Want to explore the available range and place an order? Continue your journey through the PinkFish customer application.", "appNote": "Your fresh journey starts here&nbsp; ↗", "footerBrand": "Fresh meat and seafood. A brand built around quality, care and convenience.", "footerDiscover": "Discover", "footerPinkFish": "PinkFish", "footerContact": "Contact", "aboutEyebrow": "Get to know PinkFish", "aboutTitle": "A brand built on<br><em>people and trust.</em>", "aboutIntro": "PinkFish brings fresh meat and seafood closer to families through a customer-focused experience and a growing local presence.", "ownerPhotoNote": "Owner photo to be added", "ownerTag": "PinkFish leadership", "ownerKicker": "The person behind the brand", "ownerTitle": "Meet the PinkFish owner", "ownerDesc": "A personal introduction from the owner will appear here. This space is reserved for the official portrait and a short message about the vision behind PinkFish.", "branchesKicker": "Closer to your neighbourhood", "branchesTitle": "Our branches", "branchesDesc": "Find your nearest PinkFish location. Confirmed branch names and addresses can be added here.", "branchOne": "Branch 01", "branchTwo": "Branch 02", "branchThree": "Branch 03", "branchPending": "Branch name and address to be added", "branchFootnote": "Branch information will be updated with verified details.", "footerFish": "Fish & Seafood", "facebookLabel": "Facebook", "phoneLabel": "Phone / WhatsApp:", "emailLabel": "Email:", "DownloadApp": "DOWNLOAD OUR APP", "rights": "All rights reserved.", "footerTagline": "Fresh Meat & Seafood", "backTop": "Back to top ↑"}, "ta": {"topline": "புதிய இறைச்சி மற்றும் கடல் உணவு · தரத்தின் அடையாளம் PinkFish", "navHome": "முகப்பு", "navStory": "எங்கள் கதை", "navAbout": "எங்களைப் பற்றி", "navRange": "எங்கள் வகைகள்", "navPromise": "எங்கள் உறுதி", "navContact": "தொடர்பு", "headerCta": "பதிவிறக்கம்", "tickerFresh": "புதிய இறைச்சி மற்றும் கடல் உணவு", "tickerTable": "ஒவ்வொரு உணவிற்கும் புத்துணர்ச்சி", "tickerQuality": "நம்பகமான தரம்", "heroEyebrow": "ஒவ்வொரு உணவிலும் புத்துணர்ச்சியை அனுபவியுங்கள்", "heroTitle": "புத்துணர்ச்சி<br>உணரக்கூடிய <em>தரம்.</em>", "heroDesc": "கடலிலிருந்து உங்கள் சமையலறை வரை, தரம், அக்கறை மற்றும் அன்றாட வசதியை மையமாகக் கொண்டு புதிய இறைச்சி மற்றும் கடல் உணவுகளை PinkFish அறிமுகப்படுத்துகிறது.", "heroButton": "PinkFish-ஐ பாருங்கள்", "heroTextLink": "எங்களைப் பற்றி அறிய →", "heroCaption": "பகிர்ந்து மகிழும் சுவை", "introTagTitle": "அன்றாட<br>உணவுகளுக்காக.", "introTagDesc": "புதிய தேர்வுகளையும் வசதியையும் உங்களுக்கு அருகில் கொண்டு வருகிறோம்.", "storyEyebrow": "PinkFish கதை", "storyTitle": "புத்துணர்ச்சியைத் தாண்டி.<br><em>இதுவே எங்கள் உறுதி.</em>", "storyDesc": "மீன், கோழி, இறால் மற்றும் பலவற்றை ஒரே பிராண்டின் கீழ் PinkFish வழங்குகிறது. புதிய உணவுகளை எளிதாகவும் வசதியாகவும் நம்பிக்கையுடனும் தேர்வு செய்ய உதவுவதே எங்கள் நோக்கம்.", "value1Title": "தரத்தில் கவனம்", "value1Desc": "எங்கள் பிராண்டின் அடிப்படை அக்கறையும் கவனமும்.", "value2Title": "வாடிக்கையாளருக்கு முன்னுரிமை", "value2Desc": "அன்றாட வாடிக்கையாளர் தேவைகளை மனதில் கொண்டு வடிவமைக்கப்பட்டது.", "value3Title": "புதிய தேர்வுகள்", "value3Desc": "இறைச்சி மற்றும் கடல் உணவுகளின் விருப்பமான வகைகள்.", "value4Title": "எளிய அனுபவம்", "value4Desc": "PinkFish-ஐ எளிதாக அணுகும் வசதி.", "rangeEyebrow": "புதிய தேர்வுகளின் உலகம்", "rangeTitle": "கடலின் விருப்பங்களிலிருந்து<br><em>குடும்பத்தின் விருப்பங்கள் வரை.</em>", "rangeDesc": "புதிய இறைச்சி மற்றும் கடல் உணவுகளுக்கான உங்கள் தேர்வாக PinkFish-ஐ மாற்றும் பல்வேறு வகைகளை அறியுங்கள். PinkFish வாடிக்கையாளர் செயலியில் எங்கள் வகைகளைப் பாருங்கள்.", "fishLabel": "கடலிலிருந்து", "fishTitle": "புதிய மீன்", "fishDesc": "உங்கள் உணவை சிறப்பாக்கும் கடல் உணவு வகைகள்.", "chickenLabel": "அன்றாட விருப்பம்", "chickenTitle": "கோழி", "prawnsLabel": "கடல் உணவின் சுவை", "prawnsTitle": "இறால்", "meatLabel": "சிறப்பு தருணங்களுக்கு", "meatTitle": "இறைச்சி மற்றும் பல", "seafoodLabel": "பகிர்ந்து மகிழ", "seafoodTitle": "கடல் உணவுகள்", "promiseEyebrow": "PinkFish-இன் சிறப்பு", "promiseTitle": "நல்ல உணவு<br>மனங்களை <em>இணைக்கிறது.</em>", "promiseDesc": "ஒவ்வொரு உணவிற்கும் ஒரு கதை உண்டு. புதிய இறைச்சி மற்றும் கடல் உணவுகளைத் தேர்வு செய்வதை எளிதாகவும் வசதியாகவும் மாற்ற PinkFish உதவுகிறது.", "promiseButton": "PinkFish-ஐ தொடர்புகொள்ளுங்கள்", "promiseBadge": "புதிய தேர்வுகள் · சிறந்த தருணங்கள்", "appEyebrow": "PinkFish அனுபவம்", "appTitle": "மேலும் அறியுங்கள்<br><em>PinkFish உடன்.</em>", "appDesc": "கிடைக்கும் வகைகளைப் பார்த்து ஆர்டர் செய்ய விரும்புகிறீர்களா? PinkFish வாடிக்கையாளர் செயலியில் உங்கள் பயணத்தைத் தொடருங்கள்.", "appNote": "உங்கள் புதிய அனுபவம் இங்கே தொடங்குகிறது&nbsp; ↗", "footerBrand": "தரம், அக்கறை மற்றும் வசதியை அடிப்படையாகக் கொண்ட புதிய இறைச்சி மற்றும் கடல் உணவு பிராண்ட்.", "footerDiscover": "கண்டறியுங்கள்", "footerPinkFish": "PinkFish", "footerContact": "தொடர்பு", "aboutEyebrow": "PinkFish பற்றி அறியுங்கள்", "aboutTitle": "மக்களும் நம்பிக்கையும்<br><em>இணைக்கும் பிராண்ட்.</em>", "aboutIntro": "வாடிக்கையாளர்களை மையமாகக் கொண்ட அனுபவத்தின் மூலம் புதிய இறைச்சி மற்றும் கடல் உணவுகளை குடும்பங்களுக்கு அருகில் கொண்டு வருகிறது PinkFish.", "ownerPhotoNote": "உரிமையாளரின் புகைப்படம் சேர்க்கப்பட வேண்டும்", "ownerTag": "PinkFish நிர்வாகம்", "ownerKicker": "இந்த பிராண்டின் பின்னணியில் இருப்பவர்", "ownerTitle": "PinkFish உரிமையாளரை சந்திக்கவும்", "ownerDesc": "உரிமையாளரின் அறிமுகமும் PinkFish பற்றிய அவர்களின் நோக்கமும் இங்கு இடம்பெறும். அதிகாரப்பூர்வ புகைப்படம் மற்றும் அறிமுகத்திற்கான இடம் இது.", "branchesKicker": "உங்கள் பகுதிக்கு அருகில்", "branchesTitle": "எங்கள் கிளைகள்", "branchesDesc": "உங்களுக்கு அருகிலுள்ள PinkFish கிளையை அறியுங்கள். உறுதிப்படுத்தப்பட்ட கிளை பெயர்கள் மற்றும் முகவரிகளை இங்கு சேர்க்கலாம்.", "branchOne": "கிளை 01", "branchTwo": "கிளை 02", "branchThree": "கிளை 03", "branchPending": "கிளை பெயர் மற்றும் முகவரி சேர்க்கப்பட வேண்டும்", "branchFootnote": "உறுதிப்படுத்தப்பட்ட விவரங்களுடன் கிளை தகவல்கள் புதுப்பிக்கப்படும்.", "footerFish": "மீன் மற்றும் கடல் உணவு", "facebookLabel": "Facebook", "phoneLabel": "தொலைபேசி / WhatsApp:", "emailLabel": "மின்னஞ்சல்:", "DownloadApp": "எங்கள் செயலியைப் பதிவிறக்குங்கள்", "rights": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.", "footerTagline": "புதிய இறைச்சி மற்றும் கடல் உணவு", "backTop": "மேலே செல்லுங்கள் ↑"}};
-    const languagePicker = document.getElementById('languagePicker');
-    const languageTrigger = document.getElementById('languageTrigger');
-    const languageMenu = document.getElementById('languageMenu');
-    const languageCurrent = document.getElementById('languageCurrent');
+    const languagePickers = [
+      {
+        picker: document.getElementById('languagePicker'),
+        trigger: document.getElementById('languageTrigger'),
+        menu: document.getElementById('languageMenu'),
+        current: document.getElementById('languageCurrent')
+      },
+      {
+        picker: document.getElementById('desktopLanguagePicker'),
+        trigger: document.getElementById('desktopLanguageTrigger'),
+        menu: document.getElementById('desktopLanguageMenu'),
+        current: document.getElementById('desktopLanguageCurrent')
+      }
+    ].filter(item => item.picker && item.trigger && item.menu);
     const languageNames = { en: 'English', ta: 'தமிழ்' };
+    let activeLanguageTrigger = null;
+
     function closeLanguageMenu() {
-      if (!languageMenu || !languageTrigger) return;
-      languageMenu.hidden = true;
-      languageTrigger.setAttribute('aria-expanded', 'false');
+      languagePickers.forEach(item => {
+        item.menu.hidden = true;
+        item.trigger.setAttribute('aria-expanded', 'false');
+      });
+      activeLanguageTrigger = null;
     }
-    function openLanguageMenu() {
-      if (!languageMenu || !languageTrigger) return;
-      languageMenu.hidden = false;
-      languageTrigger.setAttribute('aria-expanded', 'true');
-      languageMenu.querySelector('.language-option.is-selected')?.focus();
+    function openLanguageMenu(item) {
+      closeLanguageMenu();
+      item.menu.hidden = false;
+      item.trigger.setAttribute('aria-expanded', 'true');
+      activeLanguageTrigger = item.trigger;
+      item.menu.querySelector('.language-option.is-selected')?.focus();
     }
     function setLanguage(language) {
       const lang = translations[language] ? language : 'en';
@@ -1548,37 +1694,42 @@
         const value = translations[lang][el.dataset.i18nHtml];
         if (value !== undefined) el.innerHTML = value;
       });
-      if (languageCurrent) languageCurrent.textContent = languageNames[lang];
-      languageMenu?.querySelectorAll('.language-option').forEach(option => {
-        const selected = option.dataset.language === lang;
-        option.classList.toggle('is-selected', selected);
-        option.setAttribute('aria-selected', String(selected));
+      languagePickers.forEach(item => {
+        if (item.current) item.current.textContent = languageNames[lang];
+        item.menu.querySelectorAll('.language-option').forEach(option => {
+          const selected = option.dataset.language === lang;
+          option.classList.toggle('is-selected', selected);
+          option.setAttribute('aria-selected', String(selected));
+        });
       });
       try { localStorage.setItem('pinkfish-language', lang); } catch (e) {}
       closeLanguageMenu();
     }
-    languageTrigger?.addEventListener('click', () => {
-      const isOpen = languageTrigger.getAttribute('aria-expanded') === 'true';
-      if (isOpen) closeLanguageMenu(); else openLanguageMenu();
-    });
-    languageMenu?.querySelectorAll('.language-option').forEach(option => {
-      option.addEventListener('click', () => setLanguage(option.dataset.language));
-      option.addEventListener('keydown', event => {
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          const options = [...languageMenu.querySelectorAll('.language-option')];
-          const current = options.indexOf(option);
-          options[(current + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
-        }
+    languagePickers.forEach(item => {
+      item.trigger.addEventListener('click', () => {
+        const isOpen = item.trigger.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeLanguageMenu(); else openLanguageMenu(item);
+      });
+      item.menu.querySelectorAll('.language-option').forEach(option => {
+        option.addEventListener('click', () => setLanguage(option.dataset.language));
+        option.addEventListener('keydown', event => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const options = [...item.menu.querySelectorAll('.language-option')];
+            const current = options.indexOf(option);
+            options[(current + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
+          }
+        });
       });
     });
     document.addEventListener('click', event => {
-      if (languagePicker && !languagePicker.contains(event.target)) closeLanguageMenu();
+      if (!languagePickers.some(item => item.picker.contains(event.target))) closeLanguageMenu();
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
+        const triggerToFocus = activeLanguageTrigger;
         closeLanguageMenu();
-        languageTrigger?.focus();
+        triggerToFocus?.focus();
       }
     });
     let initialLanguage = 'en';
