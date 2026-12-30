@@ -1,6 +1,18 @@
-PinkFish promotional website
+PinkFish WEB-101 static website package
 
-Open index.html using VS Code Live Server.
-Keep the assets folder beside index.html.
-The opening chick phone-call animation is assets/pinkfish-welcome.gif.
-The loader plays once, then fades into the promotional website.
+Files:
+- index.html: homepage; CSS and JavaScript are embedded in this file, as in the supplied source.
+- privacy-policy.html
+- terms.html
+- refund-policy.html
+- shipping-policy.html
+- contact.html
+- deleteaccount.html
+- assets/: supplied PinkFish images and logo
+- robots.txt
+- sitemap.xml
+- LAUNCH-CHECKLIST.txt: private deployment checklist of missing verified business details
+
+Deployment:
+Upload the CONTENTS of this folder to the Netlify publish directory. Do not upload only the ZIP file.
+The homepage references the included assets/ directory.

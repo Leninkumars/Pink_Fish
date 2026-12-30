@@ -1,0 +1,41 @@
+PINKFISH WEB-101 — PRE-LAUNCH VERIFICATION
+
+The website package is built from the supplied PinkFish index source and assets.
+The homepage CSS and JavaScript remain embedded in index.html. Policy pages are
+independent static HTML pages.
+
+DO NOT publish as a final legal/commercial release until the following verified
+business details are supplied and inserted:
+
+1. Exact legal entity / proprietor / company name operating PinkFish.
+2. Registered business address, including PIN code.
+3. FSSAI licence / registration number and applicable licence details.
+4. GSTIN (if registered / applicable).
+5. Privacy / grievance officer name and designation, or approved responsible
+   contact wording and escalation route.
+6. Exact Chennai branch address(es) and delivery radius / serviceable PIN codes.
+7. Confirmed express-delivery promise (whether 30 minutes is an actual service
+   commitment or only an estimate), delivery charges, packaging fees, and
+   free-delivery threshold.
+8. Exact Google Play listing URL / Android application package ID. The generic
+   Play Store URL was removed; the website now asks customers to contact PinkFish
+   for the correct app link instead of sending them to an unrelated Play Store page.
+9. Verify that the INR sample prices in the featured selection are current:
+   Chicken Curry Cut ₹170/500g; Seer Fish Steaks ₹499/500g; Fresh Prawns ₹320/500g.
+10. Replace brand commitment carousel cards with genuine customer reviews only
+    after obtaining permission and verified feedback. No fabricated testimonials
+    or ratings are presented in this build.
+
+KNOWN DETAILS USED FROM THE SUPPLIED SITE:
+Phone / WhatsApp: +91 75488 41886
+Email: pinkfish488@gmail.com
+Facebook: https://www.facebook.com/profile.php?id=61597310978398
+Service location stated in task brief: Chennai, Tamil Nadu, India
+Support hours stated in task brief: 7:00 AM–10:00 PM IST
+
+DEPLOYMENT:
+Upload the contents of this folder to the Netlify site root (not the parent folder).
+The public pages are index.html, privacy-policy.html, terms.html,
+refund-policy.html, shipping-policy.html, contact.html, deleteaccount.html.
+robots.txt and sitemap.xml are included. The sitemap uses the staging domain
+https://pink-fish.netlify.app; update it if the production domain changes.
