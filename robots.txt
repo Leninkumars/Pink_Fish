@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /LAUNCH-CHECKLIST.txt
+
+Sitemap: https://pink-fish.netlify.app/sitemap.xml

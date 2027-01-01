@@ -1,0 +1,38 @@
+PINKFISH — CONTENT IMPLEMENTATION / RELEASE GATES
+
+Implemented from the supplied PDFs:
+[✓] Homepage hero wording updated.
+[✓] About/brand section retained; app-based ordering explained.
+[✓] How ordering works section added.
+[✓] Pricing information section added without invented prices.
+[✓] Sample/default product prices removed.
+[✓] App CTA describes the WhatsApp app-link request, not a fake store listing.
+[✓] Privacy Policy updated with data, permissions, messaging, sharing, retention, rights and security.
+[✓] Terms & Conditions updated with all 11 sections.
+[✓] Cancellation & Refund Policy updated with dispatch cutoff, quality complaints, online and COD refunds.
+[✓] Shipping & Delivery Policy updated.
+[✓] Contact & Support updated with working phone, email and WhatsApp links.
+[✓] Delete Account & Data updated with in-app and external request paths.
+[✓] Existing PinkFish colours, layout and inline CSS/JS retained.
+
+MUST CONFIRM BEFORE PUBLIC RELEASE — do not guess:
+[ ] Legal business name and full registered/principal address with PIN code.
+[ ] Applicable business registration details, GSTIN and FSSAI licence/registration.
+[ ] Grievance officer name, designation, address and verified contact.
+[ ] Publication/effective date approved by the merchant.
+[ ] Actual branch/serviceability, delivery estimates and delivery/packaging/tax rules.
+[ ] Merchant-approved product price list (product/cut, pack weight, INR price, branch and as-of date).
+[ ] Actual app permissions, website storage/analytics, messaging consent and provider disclosures.
+[ ] Confirm cancellation/refund and COD workflows are implemented in the app/backend.
+[ ] Verify support hours and deletion service-level targets with the lead.
+[ ] Verify current app listing URL before replacing the WhatsApp CTA.
+
+QA before release:
+[ ] Test all routes directly and on refresh.
+[ ] Test phone, email and WhatsApp links.
+[ ] Test footer/cross-links and #about, #story, #promise, #contact and #pricing.
+[ ] Test 360px, 390px, 768px and desktop widths.
+[ ] Check keyboard focus, no overflow, broken assets or JavaScript errors.
+[ ] Client/legal and technical lead approval before production publication.
+
+This package is an implementation draft, not legal advice, legal certification, Razorpay approval or Meta approval.
